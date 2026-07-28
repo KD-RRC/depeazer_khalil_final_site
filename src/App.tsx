@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import './styles/globals.css';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
+import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import Skills from './pages/Skills';
@@ -14,6 +15,7 @@ const App: React.FC = () => {
     <div
       style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}
     >
+      <CustomCursor />
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
