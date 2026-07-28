@@ -1,20 +1,25 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 
-test('renders the UI Garden hero heading', () => {
-  render(<App />);
-  const headingElement = screen.getByText(/Depeazer Khalil UI Garden/i);
-  expect(headingElement).toBeVisible();
+test('renders the home page with portfolio eyebrow text', () => {
+  render(
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>
+  );
+  expect(screen.getByText('Portfolio — 2026')).toBeVisible();
 });
 
-test('renders all major component sections', () => {
-  render(<App />);
-  expect(screen.getByText('Buttons')).toBeVisible();
-  expect(screen.getByText('Labels & Text')).toBeVisible();
-  expect(screen.getByText('Images')).toBeVisible();
-  expect(screen.getByText('Card')).toBeVisible();
-  expect(screen.getByText('Dropdown')).toBeVisible();
-  expect(screen.getByText('Radio Buttons')).toBeVisible();
-  expect(screen.getByText('Table')).toBeVisible();
+test('renders navigation links', () => {
+  render(
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>
+  );
+  expect(screen.getByText('Work')).toBeVisible();
+  expect(screen.getByText('Skills')).toBeVisible();
+  expect(screen.getByText('Resources')).toBeVisible();
+  expect(screen.getByText('Setup')).toBeVisible();
 });
